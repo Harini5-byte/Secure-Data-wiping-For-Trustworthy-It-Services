@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: secure-data-wiping
+  datasource:
+    url: jdbc:mysql://localhost:3306/secure_data_wiping?useSSL=false&serverTimezone=UTC&createDatabaseIfNotExist=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+  sql:
+    init:
+      mode: always
+      continue-on-error: true
+
+app:
+  jwt:
+    secret: "ChangeThisSecretKeyToSomethingLongAndRandomForProductionUse123456"
+    expiration-ms: 86400000
+  wipe:
+    storage-root: ./wipe-sandbox
+    default-passes: 3
+
+logging:
+  level:
+    com.svbec.wiping: INFO
+    org.springframework.security: WARN
